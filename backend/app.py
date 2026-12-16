@@ -25,7 +25,7 @@ from ml_pipeline import FoodSafetyPipeline
 app = Flask(__name__)
 
 
-# -----------------------------------
+
 # Project paths
 # -----------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
