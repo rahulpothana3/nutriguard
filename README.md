@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NutriGuard
 
 NutriGuard is a Flask web application for textual ingredient quality grading. The web interface and account/prediction history features are retained; the machine-learning backend follows the supplied desktop workflow.
@@ -33,3 +34,7 @@ Open `http://127.0.0.1:5000`.
 - Set `NUTRIGUARD_SECRET_KEY` before deployment so Flask sessions remain stable and secure.
 - The initial project includes the trained classifier artifacts and their matching projection/feature files. Uploading a new dataset invalidates dataset-specific embeddings and classifiers; run preprocessing, feature extraction, and training again.
 - The backend expects the target column to be named `quality`.
+=======
+# nutriguard
+NutriGuard is an intelligent food safety analysis system that uses Machine Learning and NLP to extract ingredients, analyze food compositions, and evaluate regulatory safety levels using structured grading matrices for safer and more transparent food processing supply chains.
+>>>>>>> d66bc5006c1a76effa8733e1de3b830c3d470f21
