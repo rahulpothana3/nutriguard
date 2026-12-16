@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriGuard | Single Prediction</title>
+  <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="single-prediction.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard-layout">
+  <aside class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-logo">N</span>
+            <span class="brand-name">Nutri<span>Guard</span></span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="single-prediction.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon">⚗</span>
+                <span>Single Prediction</span>
+            </a>
+
+            <a href="batch-prediction.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Batch Prediction</span>
+            </a>
+
+            <a href="prediction-history.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Prediction History</span>
+            </a>
+
+            <a href="prediction-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Prediction Analytics</span>
+            </a>
+
+            <a href="download-reports.html" class="nav-link">
+                <span class="nav-icon">⇩</span>
+                <span>Download Reports</span>
+            </a>
+
+            <a href="contact-admin.html" class="nav-link">
+                <span class="nav-icon">✉</span>
+                <span>Contact Admin</span>
+            </a>
+
+            <a href="food-safety-guidelines.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Food Safety Guidelines</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">✦</div>
+            <div>
+                <strong>NutriGuard Platform</strong>
+                <p>Ingredient Intelligence</p>
+            </div>
+        </div>
+
+    </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+
+            <div class="topbar-heading">
+                <h2>Single Prediction</h2>
+                <p>Analyze one ingredient description at a time</p>
+            </div>
+
+            <div class="profile-wrapper">
+
+                <button class="profile-button" id="profileButton"
+                        aria-label="Open profile menu"
+                        aria-expanded="false">
+
+                    <span class="profile-avatar" id="profileAvatar">U</span>
+
+                    <span class="profile-details">
+                        <strong id="headerUserName">User</strong>
+                        <small>Account</small>
+                    </span>
+
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-user">
+                        <strong id="dropdownUserName">User</strong>
+                        <small id="dropdownUserEmail">Loading...</small>
+                    </div>
+
+                    <a href="profile.html" class="dropdown-item">
+                        <span>♙</span> My Profile
+                    </a>
+
+                    <a href="profile.html#settings" class="dropdown-item">
+                        <span>⚙</span> Account Settings
+                    </a>
+
+                    <button class="dropdown-item logout-button"
+                            id="logoutButton">
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </div>
+
+        </header>
+
+    <main class="main-content">
+      <section class="page-intro">
+        <div>
+          <div class="eyebrow"><span class="status-dot"></span> INGREDIENT ANALYSIS</div>
+          <h1>Single Ingredient <span>Prediction</span></h1>
+          <p>Enter a food product's ingredient description to request a Quality classification from the NutriGuard prediction service.</p>
+        </div>
+        <div class="intro-mark" aria-hidden="true">🌿</div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Ingredient Details</h2>
+              <p>Provide the ingredient text exactly as shown on the product label.</p>
+            </div>
+            <span class="step-label">STEP 01</span>
+          </div>
+
+          <form id="predictionForm">
+            <label for="productName">Product name <span class="optional">(optional)</span></label>
+            <input id="productName" name="productName" type="text" maxlength="120" placeholder="e.g. Packaged fruit drink">
+
+            <div class="label-row">
+              <label for="ingredients">Ingredient description <span class="required">*</span></label>
+              <span id="charCount" class="char-count">0 / 5000</span>
+            </div>
+            <textarea id="ingredients" name="ingredients" maxlength="5000" required
+              placeholder="Example: Water, sugar, fruit juice concentrate, acidity regulator (citric acid), permitted preservative..."></textarea>
+            <p class="field-hint">Include the complete ingredient list. Separate ingredients with commas where possible.</p>
+
+            <div class="form-notice">
+              <span class="notice-icon">ⓘ</span>
+              <p>The prediction depends on the model and dataset configured by your project backend. This interface does not independently verify regulatory compliance.</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="button button-secondary" id="loadSampleButton">Load Sample</button>
+              <button type="button" class="button button-secondary" id="clearButton">Clear</button>
+              <button type="submit" class="button button-primary" id="predictButton">
+                <span id="buttonText">Analyze Ingredients</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel process-panel">
+            <h2>How it works</h2>
+            <p class="panel-subtitle">Your input follows the project prediction workflow.</p>
+            <ol class="process-list">
+              <li><span>01</span><div><strong>Text preprocessing</strong><small>Prepare and normalize the ingredient description.</small></div></li>
+              <li><span>02</span><div><strong>SpanBERT features</strong><small>Generate contextual text representations.</small></div></li>
+              <li><span>03</span><div><strong>GRLC classification</strong><small>Apply the trained rule-list classifier.</small></div></li>
+              <li><span>04</span><div><strong>Quality result</strong><small>Show the Quality class returned by the backend.</small></div></li>
+            </ol>
+          </section>
+          <section class="help-card">
+            <div class="help-icon">✓</div>
+            <div><h3>For better input quality</h3>
+              <p>Use the full ingredient statement and retain additive names or numbers as printed on the label.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel result-panel" id="resultPanel" hidden aria-live="polite">
+        <div class="panel-heading">
+          <div><h2>Prediction Result</h2><p>Result received from the prediction service.</p></div>
+          <span class="result-status">COMPLETED</span>
+        </div>
+        <div class="result-main">
+          <div class="result-symbol">✓</div>
+          <div><span class="result-label">PREDICTED QUALITY</span><h3 id="resultQuality">—</h3><p id="resultDescription">The model returned a prediction.</p></div>
+        </div>
+        <div class="result-details">
+          <div><span>Product</span><strong id="resultProduct">Not provided</strong></div>
+          <div><span>Model</span><strong id="resultModel">Not supplied</strong></div>
+          <div><span>Confidence</span><strong id="resultConfidence">Not supplied</strong></div>
+        </div>
+        <p class="result-disclaimer">This is a model-generated classification, not a substitute for review by a qualified food-safety or regulatory professional.</p>
+      </section>
+
+      <footer class="dashboard-footer">
+        <span>© 2026 NutriGuard</span><span>Ingredient Analysis &amp; Regulatory Safety Grading</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<script src="dashboard.js"></script>
+<script src="single-prediction.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* DEDICATED STYLES FOR MODEL EVALUATION PAGE */
+
+.eval-model-select {
+    max-width: 295px;
+}
+
+.best-model-row {
+    background: #f2f9f4;
+}
+
+.recommended-tag {
+    display: inline-block;
+    margin-left: 6px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 8.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 20px;
+    vertical-align: middle;
+}
+
+.no-bottom-margin {
+    margin-bottom: 0;
+}
+
+.cm-grid {
+    display: grid;
+    grid-template-columns: 92px repeat(3, 1fr);
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.cm-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.cm-cell {
+    padding: 16px 10px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    border: 1px solid var(--border);
+}
+
+.cm-diag {
+    background: #dff2e4;
+    color: #153d2c;
+    border-color: #9fd1ad;
+}
+
+.cm-off {
+    background: #f8fbf9;
+    color: #65776b;
+}
+
+.roc-svg {
+    width: 100%;
+    height: auto;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+}

@@ -1,0 +1,111 @@
+/* Extra styles for Download Reports. Load AFTER dashboard.css. */
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+button.dropdown-item { font-size: 12px; }
+a.dropdown-item { text-decoration: none; color: var(--text); }
+
+/* Cards */
+.report-section { margin-bottom: 32px; }
+
+.report-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+/* Filters */
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+.form-group label { font-size: 12px; font-weight: 600; color: var(--green-dark); }
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: white;
+    border: 1px solid #d5e4d8;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-error { color: #c0392b; font-size: 12px; margin-bottom: 12px; }
+.form-error:empty { display: none; }
+
+button.secondary-button { background: white; cursor: pointer; }
+
+/* Export cards (buttons, not links) */
+.action-card.static { cursor: default; }
+.action-card.static:hover { transform: none; box-shadow: none; border-color: var(--border); }
+.action-card.static .action-text { flex: 1; }
+
+.download-button {
+    flex-shrink: 0;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.download-button:hover { background: #195f3c; transform: translateY(-2px); }
+.download-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Table */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th {
+    text-align: left; font-size: 11px; color: var(--muted); font-weight: 700;
+    padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+td.text-cell { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.quality-badge { font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 20px; display: inline-block; }
+.grade-high   { background: #e3f3e7; color: #1f7a45; }
+.grade-medium { background: #fff1d6; color: #9a6410; }
+.grade-low    { background: #fde4e1; color: #b3372b; }
+
+.recent-empty[hidden] { display: none; }
+.recent-empty { border: none; }
+
+/* Toast */
+.toast {
+    position: fixed; bottom: 24px; right: 24px; background: var(--green-dark); color: white;
+    padding: 12px 18px; border-radius: 10px; font-size: 12px;
+    opacity: 0; transform: translateY(10px); pointer-events: none; transition: 0.25s; z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1100px) { .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 850px)  { .quick-actions-grid { grid-template-columns: 1fr; } }
+@media (max-width: 650px)  {
+    .filter-grid { grid-template-columns: 1fr; }
+    .action-card.static { flex-wrap: wrap; }
+    .toast { left: 15px; right: 15px; }
+}
+
+/* Print: only the preview table */
+@media print {
+    .sidebar, .topbar, .statistics-section, .report-section,
+    .quick-actions-section, .dashboard-footer, .toast { display: none !important; }
+    .main-content { padding: 0; }
+    .report-card { box-shadow: none; border: none; padding: 0; }
+}

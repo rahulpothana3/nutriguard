@@ -1,0 +1,2 @@
+1. Change the SMTP Mail ID as per student ID.
+2. Change the Gemini API key as per student key.

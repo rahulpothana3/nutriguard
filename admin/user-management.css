@@ -1,0 +1,45 @@
+/* DEDICATED STYLES FOR USER MANAGEMENT PAGE */
+
+.user-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.user-search-box {
+    width: 220px;
+}
+
+.user-role-select {
+    width: 145px;
+}
+
+.user-action-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.table-btn {
+    padding: 6px 10px;
+    font-size: 10px;
+}
+
+@media (max-width: 650px) {
+    .user-search-box,
+    .user-role-select {
+        width: 100%;
+    }
+}
+
+.complaints-panel { margin-top:24px; }
+.complaints-status { color:#66756c; font-size:13px; margin:10px 0; }
+.complaints-list { display:grid; gap:12px; }
+.complaint-card { border:1px solid #e0e8e2; border-radius:11px; padding:16px; background:#fff; }
+.complaint-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.complaint-heading strong { display:block; color:#183b2a; }
+.complaint-heading small { display:block; color:#66756c; margin-top:5px; overflow-wrap:anywhere; }
+.complaint-card p { color:#34443a; white-space:pre-wrap; overflow-wrap:anywhere; margin:14px 0; }
+.complaint-meta { color:#758178; font-size:12px; }
+.complaint-priority { border-radius:20px; padding:4px 9px; background:#f1f4f2; color:#42534a; font-size:11px; text-transform:capitalize; white-space:nowrap; }
+.complaints-empty { color:#66756c; padding:12px 0; }

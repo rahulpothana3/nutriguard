@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuard Admin | Model Evaluation</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="model-evaluation.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- ADMIN SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-logo">N</span>
+            <span class="brand-name">Nutri<span>Guard</span></span>
+        </a>
+
+        <div class="sidebar-section-label">ADMIN PIPELINE</div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="dataset-overview.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Dataset Overview</span>
+            </a>
+            <a href="preprocessing.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Preprocessing</span>
+            </a>
+            <a href="feature-extraction.html" class="nav-link">
+                <span class="nav-icon">◈</span>
+                <span>Feature Extraction</span>
+            </a>
+            <a href="model-training.html" class="nav-link">
+                <span class="nav-icon">⚗</span>
+                <span>Model Training</span>
+            </a>
+            <a href="model-evaluation.html" class="nav-link active">
+                <span class="nav-icon">▥</span>
+                <span>Model Evaluation</span>
+            </a>
+            <a href="user-management.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>User Management</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">🛡</div>
+            <div>
+                <strong>Admin Control Panel</strong>
+                <p>SpanBERT + Contextual Rule Learning Pipeline</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <div class="heading-with-pill">
+                    <h2>Model Evaluation</h2>
+                    <span class="admin-role-pill">ADMIN</span>
+                </div>
+                <p>Compare Accuracy, Precision, Recall, F1-Score, Confusion Matrix, and ROC curves</p>
+            </div>
+
+            <div class="profile-wrapper">
+
+                <button class="profile-button" id="profileButton"
+                        aria-label="Open admin profile menu"
+                        aria-expanded="false">
+
+                    <span class="profile-avatar" id="profileAvatar">A</span>
+
+                    <span class="profile-details">
+                        <strong id="headerUserName">Administrator</strong>
+                        <small>System Admin</small>
+                    </span>
+
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-user">
+                        <strong id="dropdownUserName">Administrator</strong>
+                        <small id="dropdownUserEmail">admin@nutriguard.in</small>
+                    </div>
+
+                    <a href="user-management.html" class="dropdown-item">
+                        <span>♙</span> User Management
+                    </a>
+
+                    <a href="model-training.html" class="dropdown-item">
+                        <span>⚗</span> Model Retraining
+                    </a>
+
+                    <button class="dropdown-item logout-button" id="logoutButton">
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- COMPARATIVE METRICS TABLE -->
+            <section class="admin-panel-card">
+                <div class="panel-card-header">
+                    <div>
+                        <h3>Model Performance Benchmark Comparison</h3>
+                        <p>Comparative evaluation across Accuracy, Precision, Recall, F1-Score, and ROC-AUC</p>
+                    </div>
+                    <select id="evalModelSelect" class="select-control eval-model-select">
+                        <option value="CRLC" selected>Inspect: Contextual Rule Learning Classifier (Proposed)</option>
+                        <option value="DT">Inspect: Decision Tree (DT)</option>
+                        <option value="KNN">Inspect: K-Nearest Neighbors (KNN)</option>
+                        <option value="GNB">Inspect: Gaussian Naive Bayes (GNB)</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Classifier Model</th>
+                                <th>Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                                <th>ROC-AUC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="best-model-row">
+                                <td><strong>Contextual Rule Learning Classifier</strong> </td>
+                                <td><strong>—</strong></td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td><strong>—</strong></td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Decision Tree (DT)</strong></td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td><strong>K-Nearest Neighbors (KNN)</strong></td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gaussian Naive Bayes (GNB)</strong></td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- CONFUSION MATRIX + ROC CURVE VISUAL -->
+            <div class="two-col-grid">
+                <section class="admin-panel-card no-bottom-margin">
+                    <div class="panel-card-header">
+                        <div>
+                            <h3 id="cmTitle">Confusion Matrix — Contextual Rule Learning Classifier</h3>
+                            <p>Test set predictions (1,084 holdout records)</p>
+                        </div>
+                    </div>
+
+                    <div class="cm-grid" id="confusionMatrixGrid"></div>
+                </section>
+
+                <section class="admin-panel-card no-bottom-margin">
+                    <div class="panel-card-header">
+                        <div>
+                            <h3>ROC Curve Comparison (One-vs-Rest Macro)</h3>
+                            <p>True Positive Rate vs. False Positive Rate across classifiers</p>
+                        </div>
+                    </div>
+
+                    <svg viewBox="0 0 360 220" class="roc-svg">
+                        <line x1="40" y1="185" x2="335" y2="185" stroke="#cbd8ce" stroke-width="1.5"/>
+                        <line x1="40" y1="20" x2="40" y2="185" stroke="#cbd8ce" stroke-width="1.5"/>
+                        <line x1="40" y1="185" x2="335" y2="20" stroke="#9eb0a4" stroke-dasharray="4 4" stroke-width="1"/>
+                        <path d="M40,185 Q48,28 335,20" fill="none" stroke="#237a50" stroke-width="3"/>
+                        <path d="M40,185 Q75,55 335,20" fill="none" stroke="#4778a8" stroke-width="2"/>
+                        <path d="M40,185 Q95,75 335,20" fill="none" stroke="#8260b2" stroke-width="2"/>
+                        <path d="M40,185 Q120,95 335,20" fill="none" stroke="#c47b37" stroke-width="2"/>
+                        <text x="155" y="135" font-size="9.5" fill="#237a50" font-weight="700">— Contextual Rule Learning Classifier (—)</text>
+                        <text x="155" y="150" font-size="9.5" fill="#4778a8" font-weight="600">— Decision Tree (—)</text>
+                        <text x="155" y="165" font-size="9.5" fill="#8260b2" font-weight="600">— KNN (—)</text>
+                        <text x="155" y="180" font-size="9.5" fill="#c47b37" font-weight="600">— Gaussian NB (—)</text>
+                    </svg>
+                </section>
+            </div>
+
+            <footer class="dashboard-footer">
+                <span>© 2026 NutriGuard Admin Console</span>
+                <span>Textual Ingredient Extraction &amp; Regulatory Safety Grading</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="admin.js"></script>
+<script src="model-evaluation.js"></script>
+</body>
+</html>

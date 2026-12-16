@@ -1,0 +1,106 @@
+/* DEDICATED STYLES FOR SPANBERT FEATURE EXTRACTION PAGE */
+
+.span-input-group {
+    margin-bottom: 16px;
+}
+
+.span-input-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+}
+
+.span-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.span-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background: var(--background);
+}
+
+.span-box.vector-box {
+    background: #f3faf5;
+    border-color: #bfe0c8;
+}
+
+.span-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.span-box-header strong {
+    font-size: 12px;
+    color: var(--green-dark);
+}
+
+.span-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.span-chip {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+.span-chip.span-entity {
+    background: #e6f4ea;
+    border-color: #237a50;
+    color: #153d2c;
+}
+
+.span-chip.span-additive {
+    background: #fff2e2;
+    border-color: #d9822b;
+    color: #8f4b0c;
+}
+
+.span-chip.span-allergen {
+    background: #fdeaea;
+    border-color: #c94040;
+    color: #8f1d1d;
+}
+
+.span-legend {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 14px;
+}
+
+.legend-safe { color: #153d2c; }
+.legend-additive { color: #8f4b0c; }
+.legend-allergen { color: #8f1d1d; }
+
+.vector-preview {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    color: #2c4738;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@media (max-width: 1050px) {
+    .span-compare-grid {
+        grid-template-columns: 1fr;
+    }
+}

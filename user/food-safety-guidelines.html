@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuard | Food Safety Guidelines</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="food-safety-guidelines.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-logo">N</span>
+            <span class="brand-name">Nutri<span>Guard</span></span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="single-prediction.html" class="nav-link">
+                <span class="nav-icon">⚗</span>
+                <span>Single Prediction</span>
+            </a>
+
+            <a href="batch-prediction.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Batch Prediction</span>
+            </a>
+
+            <a href="prediction-history.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Prediction History</span>
+            </a>
+
+            <a href="prediction-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Prediction Analytics</span>
+            </a>
+
+            <a href="download-reports.html" class="nav-link">
+                <span class="nav-icon">⇩</span>
+                <span>Download Reports</span>
+            </a>
+
+            <a href="contact-admin.html" class="nav-link">
+                <span class="nav-icon">✉</span>
+                <span>Contact Admin</span>
+            </a>
+
+            <a href="food-safety-guidelines.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon">▤</span>
+                <span>Food Safety Guidelines</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">✦</div>
+            <div>
+                <strong>NutriGuard Platform</strong>
+                <p>Ingredient Intelligence</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <h2>Food Safety Guidelines</h2>
+                <p>Regulatory standards, additive thresholds, and safety grading reference matrices</p>
+            </div>
+
+            <div class="profile-wrapper">
+
+                <button class="profile-button" id="profileButton"
+                        aria-label="Open profile menu"
+                        aria-expanded="false">
+
+                    <span class="profile-avatar" id="profileAvatar">U</span>
+
+                    <span class="profile-details">
+                        <strong id="headerUserName">User</strong>
+                        <small>Account</small>
+                    </span>
+
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-user">
+                        <strong id="dropdownUserName">User</strong>
+                        <small id="dropdownUserEmail">Loading...</small>
+                    </div>
+
+                    <a href="profile.html" class="dropdown-item">
+                        <span>♙</span> My Profile
+                    </a>
+
+                    <a href="profile.html#settings" class="dropdown-item">
+                        <span>⚙</span> Account Settings
+                    </a>
+
+                    <button class="dropdown-item logout-button"
+                            id="logoutButton">
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HERO / SEARCH BANNER -->
+            <section class="guidelines-hero">
+                <div class="guidelines-hero-text">
+                    <div class="welcome-tag">
+                        <span class="status-dot"></span>
+                        FSSAI • CODEX • JECFA REGULATORY FRAMEWORK
+                    </div>
+                    <h1>Regulatory Safety &amp; Ingredient Standards</h1>
+                    <p>
+                        Reference documentation used by NutriGuard’s SpanBERT &amp; Greedy Rule List Classifier
+                        (GRLC) to evaluate food additives, preservatives, allergens, and supply chain compliance.
+                    </p>
+                </div>
+
+                <div class="guidelines-search-box">
+                    <label for="guidelineSearch" class="sr-only">Search guidelines or INS codes</label>
+                    <div class="search-input-wrap">
+                        <span class="search-icon">⌕</span>
+                        <input type="text" id="guidelineSearch"
+                               placeholder="Search INS code (e.g., INS 211), allergen, or rule...">
+                        <button type="button" id="clearSearchBtn" class="clear-search-btn" hidden>✕</button>
+                    </div>
+
+                    <div class="filter-chips" id="filterChips">
+                        <button type="button" class="chip active" data-filter="all">All Standards</button>
+                        <button type="button" class="chip" data-filter="grading">Grading Matrix</button>
+                        <button type="button" class="chip" data-filter="additives">JECFA Additives</button>
+                        <button type="button" class="chip" data-filter="allergens">Allergen Labeling</button>
+                        <button type="button" class="chip" data-filter="supply">Supply Chain QA</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: REGULATORY SAFETY GRADING MATRIX -->
+            <section class="guideline-section" data-category="grading">
+                <div class="section-heading">
+                    <div>
+                        <h2>Regulatory Safety Grading Matrix</h2>
+                        <p>How Contextual Rule Learning Classifier assigns target safety grades based on ingredient composition and regulatory limits.</p>
+                    </div>
+                </div>
+
+                <div class="grade-matrix-grid">
+
+                    <div class="grade-card grade-safe">
+                        <div class="grade-badge-row">
+                            <span class="grade-pill safe">GRADE A — SAFE / COMPLIANT</span>
+                            <span class="grade-score">Risk Score: 0 – 25</span>
+                        </div>
+                        <h3>Standard Regulatory Approval</h3>
+                        <p>All extracted ingredients are GRAS (Generally Recognized As Safe) or within strict FSSAI/JECFA permissible ADI limits with complete allergen disclosure.</p>
+                        <ul class="grade-rules">
+                            <li>Zero restricted synthetic dyes or banned preservatives</li>
+                            <li>Clear quantitative &amp; INS/E-number declarations</li>
+                            <li>Approved for retail and cross-border distribution</li>
+                        </ul>
+                    </div>
+
+                    <div class="grade-card grade-moderate">
+                        <div class="grade-badge-row">
+                            <span class="grade-pill moderate">GRADE B — CONDITIONAL / REVIEW</span>
+                            <span class="grade-score">Risk Score: 26 – 65</span>
+                        </div>
+                        <h3>Threshold &amp; Labeling Verification Required</h3>
+                        <p>Contains regulated preservatives, emulsifiers, or potential allergens requiring concentration verification or mandatory precautionary labeling.</p>
+                        <ul class="grade-rules">
+                            <li>Class II preservatives (e.g., INS 211, INS 202) present</li>
+                            <li>Requires explicit bold allergen callouts on packaging</li>
+                            <li>Flagged for QA batch certificate cross-check</li>
+                        </ul>
+                    </div>
+
+                    <div class="grade-card grade-high">
+                        <div class="grade-badge-row">
+                            <span class="grade-pill high">GRADE C — HIGH RISK / NON-COMPLIANT</span>
+                            <span class="grade-score">Risk Score: 66 – 100</span>
+                        </div>
+                        <h3>Regulatory Hold &amp; Formulation Audit</h3>
+                        <p>Detected unapproved additives, ambiguous chemical nomenclature, undeclared major allergens, or substances exceeding Codex/FSSAI safety thresholds.</p>
+                        <ul class="grade-rules">
+                            <li>Contains restricted additives or conflicting INS terms</li>
+                            <li>Missing mandatory allergen warnings for high-risk ingredients</li>
+                            <li>Blocked from dispatch pending compliance remediation</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 2: JECFA / FSSAI ADDITIVE REFERENCE TABLE -->
+            <section class="guideline-section" data-category="additives">
+                <div class="section-heading">
+                    <div>
+                        <h2>Common Food Additives &amp; INS Reference</h2>
+                        <p>Key functional additives evaluated during SpanBERT contextual token extraction.</p>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="guidelines-table" id="additivesTable">
+                            <thead>
+                                <tr>
+                                    <th>INS / E-Code</th>
+                                    <th>Additive Name</th>
+                                    <th>Functional Class</th>
+                                    <th>Regulatory Limit / Note</th>
+                                    <th>Risk Tier</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>INS 300</strong></td>
+                                    <td>Ascorbic Acid (Vitamin C)</td>
+                                    <td>Antioxidant / Acidity Regulator</td>
+                                    <td>GMP (Good Manufacturing Practice) — Unrestricted</td>
+                                    <td><span class="tier-tag low">Low</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>INS 322</strong></td>
+                                    <td>Lecithins (Soy / Sunflower)</td>
+                                    <td>Emulsifier / Stabilizer</td>
+                                    <td>GMP — Mandatory soy allergen declaration if soy-derived</td>
+                                    <td><span class="tier-tag low">Low</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>INS 211</strong></td>
+                                    <td>Sodium Benzoate</td>
+                                    <td>Class II Preservative</td>
+                                    <td>Max 150–750 ppm depending on beverage/food category</td>
+                                    <td><span class="tier-tag moderate">Moderate</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>INS 202</strong></td>
+                                    <td>Potassium Sorbate</td>
+                                    <td>Preservative (Antimicrobial)</td>
+                                    <td>ADI 0–25 mg/kg bw (JECFA evaluated)</td>
+                                    <td><span class="tier-tag moderate">Moderate</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>INS 621</strong></td>
+                                    <td>Monosodium Glutamate (MSG)</td>
+                                    <td>Flavor Enhancer</td>
+                                    <td>Requires mandatory label declaration; prohibited in infant foods</td>
+                                    <td><span class="tier-tag moderate">Moderate</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>INS 102</strong></td>
+                                    <td>Tartrazine</td>
+                                    <td>Synthetic Food Color</td>
+                                    <td>Strict ppm cap; requires synthetic color warning on label</td>
+                                    <td><span class="tier-tag high">Elevated</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>INS 250</strong></td>
+                                    <td>Sodium Nitrite</td>
+                                    <td>Preservative / Color Fixative</td>
+                                    <td>Restricted to cured meat products; strict residual limit</td>
+                                    <td><span class="tier-tag high">Elevated</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: ALLERGEN & SUPPLY CHAIN COMPLIANCE ACCORDION -->
+            <section class="guideline-section" data-category="allergens supply">
+                <div class="section-heading">
+                    <div>
+                        <h2>Labeling &amp; Supply Chain Compliance Checklist</h2>
+                        <p>Mandatory verification rules applied across food manufacturing and retail distribution.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-list">
+
+                    <div class="accordion-item open" data-category="allergens">
+                        <button type="button" class="accordion-trigger" aria-expanded="true">
+                            <span>1. Big-8 / FSSAI Mandatory Allergen Declaration Rules</span>
+                            <span class="accordion-icon">−</span>
+                        </button>
+                        <div class="accordion-panel">
+                            <p>
+                                Every packaged food formulation containing cereals with gluten (wheat, rye, barley, oats),
+                                crustacea, eggs, fish, peanuts, soybeans, milk/lactose, tree nuts, or sulphites (&ge;10 mg/kg)
+                                must explicitly highlight the allergen source in the ingredient list or in a dedicated
+                                <strong>"Contains:"</strong> statement.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-category="additives">
+                        <button type="button" class="accordion-trigger" aria-expanded="false">
+                            <span>2. Ingredient Nomenclature &amp; Compound Ingredient Transparency</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>
+                                Ingredients must be listed in descending order of weight/volume at the time of manufacture.
+                                Where a compound ingredient constitutes more than 5% of the food, its constituent sub-ingredients
+                                must be declared in parentheses alongside standard INS functional class names.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-category="supply">
+                        <button type="button" class="accordion-trigger" aria-expanded="false">
+                            <span>3. Supply Chain Traceability &amp; Batch Verification Protocol</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>
+                                Raw material suppliers must provide a Certificate of Analysis (CoA) matching the textual
+                                ingredient specification uploaded into NutriGuard. Any formulation change triggers mandatory
+                                re-evaluation through the Single or Batch Prediction pipeline and audit logging in LMDB.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-category="supply">
+                        <button type="button" class="accordion-trigger" aria-expanded="false">
+                            <span>4. Preparing CSV Datasets for Accurate Batch Prediction</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>
+                                Ensure CSV files include a clean textual ingredient column separated by commas, standard
+                                INS codes where applicable, and UTF-8 encoding. Avoid truncated chemical names so SpanBERT
+                                contextual embeddings can accurately capture additive and preservative relationships.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- BOTTOM CTA -->
+            <section class="safety-banner">
+                <div class="safety-icon">⚗</div>
+                <div class="safety-content">
+                    <h3>Ready to validate an ingredient list against these guidelines?</h3>
+                    <p>Run an instant regulatory safety check using the Contextual Rule Learning Classifier model.</p>
+                </div>
+                <a href="single-prediction.html" class="primary-button">
+                    Run Prediction
+                    <span>→</span>
+                </a>
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>© 2026 NutriGuard</span>
+                <span>Ingredient Analysis &amp; Regulatory Safety Grading</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+<script src="food-safety-guidelines.js"></script>
+</body>
+</html>

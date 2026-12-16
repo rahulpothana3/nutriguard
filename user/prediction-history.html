@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuard | Prediction History</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="prediction-history.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard-layout">
+    <aside class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-logo">N</span>
+            <span class="brand-name">Nutri<span>Guard</span></span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="single-prediction.html" class="nav-link">
+                <span class="nav-icon">⚗</span>
+                <span>Single Prediction</span>
+            </a>
+
+            <a href="batch-prediction.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Batch Prediction</span>
+            </a>
+
+            <a href="prediction-history.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon">◷</span>
+                <span>Prediction History</span>
+            </a>
+
+            <a href="prediction-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Prediction Analytics</span>
+            </a>
+
+            <a href="download-reports.html" class="nav-link">
+                <span class="nav-icon">⇩</span>
+                <span>Download Reports</span>
+            </a>
+
+            <a href="contact-admin.html" class="nav-link">
+                <span class="nav-icon">✉</span>
+                <span>Contact Admin</span>
+            </a>
+
+            <a href="food-safety-guidelines.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Food Safety Guidelines</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">✦</div>
+            <div>
+                <strong>NutriGuard Platform</strong>
+                <p>Ingredient Intelligence</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <h2>Prediction History</h2>
+                <p>Review and manage your previous ingredient analyses</p>
+            </div>
+
+            <div class="profile-wrapper">
+
+                <button class="profile-button" id="profileButton"
+                        aria-label="Open profile menu"
+                        aria-expanded="false">
+
+                    <span class="profile-avatar" id="profileAvatar">U</span>
+
+                    <span class="profile-details">
+                        <strong id="headerUserName">User</strong>
+                        <small>Account</small>
+                    </span>
+
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-user">
+                        <strong id="dropdownUserName">User</strong>
+                        <small id="dropdownUserEmail">Loading...</small>
+                    </div>
+
+                    <a href="profile.html" class="dropdown-item">
+                        <span>♙</span> My Profile
+                    </a>
+
+                    <a href="profile.html#settings" class="dropdown-item">
+                        <span>⚙</span> Account Settings
+                    </a>
+
+                    <button class="dropdown-item logout-button"
+                            id="logoutButton">
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </div>
+
+        </header>
+
+        <main class="main-content history-content">
+            <section class="history-intro">
+                <div>
+                    <div class="welcome-tag"><span class="status-dot"></span> YOUR ANALYSIS RECORDS</div>
+                    <h1>Prediction <span>History</span></h1>
+                    <p>View your previous single and batch ingredient predictions in one place.</p>
+                </div>
+                <a href="single-prediction.html" class="primary-button">New Prediction <span>→</span></a>
+            </section>
+
+            <section class="statistics-section history-stats">
+                <div class="section-heading"><div><h2>History Overview</h2><p>A summary of your saved prediction activity.</p></div></div>
+                <div class="statistics-grid">
+                    <div class="stat-card"><div class="stat-icon green-bg">⌁</div><div><p>Total Predictions</p><h3 id="totalCount">—</h3><span>All saved records</span></div></div>
+                    <div class="stat-card"><div class="stat-icon blue-bg">✓</div><div><p>Safe Results</p><h3 id="safeCount">—</h3><span>Classified as safe</span></div></div>
+                    <div class="stat-card"><div class="stat-icon orange-bg">!</div><div><p>Review Required</p><h3 id="reviewCount">—</h3><span>Needs further attention</span></div></div>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <div class="section-heading">
+                    <div><h2>All Predictions</h2><p>Search, filter, and inspect your previous analyses.</p></div>
+                    <button class="secondary-button refresh-button" id="refreshHistory">↻ Refresh History</button>
+                </div>
+
+                <div class="history-filter-panel">
+                    <div class="history-search">
+                        <label for="historySearch">Search records</label>
+                        <input type="search" id="historySearch" placeholder="Search product or ingredient...">
+                    </div>
+                    <div class="history-filter">
+                        <label for="typeFilter">Prediction type</label>
+                        <select id="typeFilter">
+                            <option value="all">All types</option>
+                            <option value="single">Single</option>
+                            <option value="batch">Batch</option>
+                        </select>
+                    </div>
+                    <div class="history-filter">
+                        <label for="statusFilter">Result status</label>
+                        <select id="statusFilter">
+                            <option value="all">All statuses</option>
+                            <option value="safe">Safe</option>
+                            <option value="unsafe">Unsafe</option>
+                            <option value="review">Needs review</option>
+                        </select>
+                    </div>
+                    <div class="history-filter">
+                        <label for="dateFilter">Date</label>
+                        <select id="dateFilter">
+                            <option value="all">Any time</option>
+                            <option value="7">Last 7 days</option>
+                            <option value="30">Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                        </select>
+                    </div>
+                    <button class="clear-filter-button" id="clearFilters">Clear filters</button>
+                </div>
+
+                <div class="history-table-wrap">
+                    <table class="history-table">
+                        <thead><tr>
+                            <th>Product / Record</th><th>Type</th><th>Prediction</th><th>Confidence</th><th>Date</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="historyTableBody">
+                            <tr><td colspan="6" class="table-message">Loading prediction history...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="history-table-footer">
+                    <span id="historyResultCount">Showing 0 records</span>
+                    <div class="pagination" id="historyPagination"></div>
+                </div>
+                <div class="history-feedback" id="historyFeedback" role="status" aria-live="polite"></div>
+            </section>
+
+            <section class="safety-banner history-safety">
+                <div class="safety-icon">✦</div>
+                <div class="safety-content"><h3>Need to analyze another ingredient?</h3><p>Start a new prediction to evaluate ingredient information with NutriGuard.</p></div>
+                <a href="single-prediction.html" class="safety-link">Start Prediction →</a>
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>© 2026 NutriGuard</span>
+                <span>Ingredient Analysis &amp; Regulatory Safety Grading</span>
+            </footer>
+        </main>
+    </div>
+</div>
+
+<div class="history-modal" id="predictionModal" aria-hidden="true">
+    <div class="history-modal-backdrop" data-close-modal></div>
+    <section class="history-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" id="closePredictionModal" aria-label="Close details">×</button>
+        <div class="welcome-tag"><span class="status-dot"></span> PREDICTION DETAILS</div>
+        <h2 id="modalTitle">Prediction details</h2>
+        <div id="predictionModalBody"></div>
+    </section>
+</div>
+<script src="dashboard.js"></script>
+<script src="prediction-history.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuard | Contact Admin</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="contact-admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-logo">N</span>
+            <span class="brand-name">Nutri<span>Guard</span></span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="single-prediction.html" class="nav-link">
+                <span class="nav-icon">⚗</span>
+                <span>Single Prediction</span>
+            </a>
+
+            <a href="batch-prediction.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Batch Prediction</span>
+            </a>
+
+            <a href="prediction-history.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Prediction History</span>
+            </a>
+
+            <a href="prediction-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Prediction Analytics</span>
+            </a>
+
+            <a href="download-reports.html" class="nav-link">
+                <span class="nav-icon">⇩</span>
+                <span>Download Reports</span>
+            </a>
+
+            <a href="contact-admin.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon">✉</span>
+                <span>Contact Admin</span>
+            </a>
+
+            <a href="food-safety-guidelines.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Food Safety Guidelines</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">✦</div>
+            <div>
+                <strong>NutriGuard Platform</strong>
+                <p>Ingredient Intelligence</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <h2>Contact Admin</h2>
+                <p>Submit support queries, dataset requests, or regulatory grading feedback</p>
+            </div>
+
+            <div class="profile-wrapper">
+
+                <button class="profile-button" id="profileButton"
+                        aria-label="Open profile menu"
+                        aria-expanded="false">
+
+                    <span class="profile-avatar" id="profileAvatar">U</span>
+
+                    <span class="profile-details">
+                        <strong id="headerUserName">User</strong>
+                        <small>Account</small>
+                    </span>
+
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-user">
+                        <strong id="dropdownUserName">User</strong>
+                        <small id="dropdownUserEmail">Loading...</small>
+                    </div>
+
+                    <a href="profile.html" class="dropdown-item">
+                        <span>♙</span> My Profile
+                    </a>
+
+                    <a href="profile.html#settings" class="dropdown-item">
+                        <span>⚙</span> Account Settings
+                    </a>
+
+                    <button class="dropdown-item logout-button"
+                            id="logoutButton">
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <div class="contact-grid">
+
+                <!-- LEFT: SUPPORT FORM -->
+                <section class="contact-card">
+
+                    <div class="contact-card-header">
+                        <div class="welcome-tag">
+                            <span class="status-dot"></span>
+                            ADMINISTRATION & SUPPORT DESK
+                        </div>
+                        <h3>Send a Message to Administrator</h3>
+                        <p>Need help with SpanBERT/GRLC predictions, batch CSV uploads, or LMDB record audits? Fill out the form below.</p>
+                    </div>
+
+                    <form id="contactAdminForm" class="contact-form" novalidate>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="senderName">Full Name</label>
+                                <input type="text" id="senderName" name="name" placeholder="Your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="senderEmail">Email Address</label>
+                                <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inquiryCategory">Inquiry Category</label>
+                                <select id="inquiryCategory" name="category" required>
+                                    <option value="" disabled selected>Select a category</option>
+                                    <option value="prediction_issue">Single / Batch Prediction Issue</option>
+                                    <option value="regulatory_review">Regulatory Safety Grade Review</option>
+                                    <option value="dataset_retraining">Dataset & Model Retraining Request</option>
+                                    <option value="account_access">Account & LMDB Storage Support</option>
+                                    <option value="other">General Feedback / Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="priorityLevel">Priority Level</label>
+                                <select id="priorityLevel" name="priority">
+                                    <option value="normal" selected>Normal (24–48 hrs)</option>
+                                    <option value="high">High (Compliance / Audit Urgent)</option>
+                                    <option value="low">Low (General Question)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subjectInput">Subject</label>
+                            <input type="text" id="subjectInput" name="subject" placeholder="Brief summary of your request" required>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-between">
+                                <label for="messageInput">Message Details</label>
+                                <span class="char-counter" id="charCounter">0 / 1000</span>
+                            </div>
+                            <textarea id="messageInput" name="message" rows="5" maxlength="1000"
+                                      placeholder="Describe the ingredient text, batch file ID, or issue you encountered..." required></textarea>
+                        </div>
+
+                        <!-- STATUS BANNER -->
+                        <div class="form-feedback" id="formFeedback" role="alert" hidden></div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="secondary-button" id="resetFormBtn">
+                                Clear Form
+                            </button>
+                            <button type="submit" class="primary-button submit-btn" id="submitSupportBtn">
+                                Send Message
+                                <span>→</span>
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- RIGHT: INFO & RECENT TICKETS -->
+                <aside class="contact-side">
+
+                    <!-- DIRECT CONTACTS -->
+                    <div class="info-card">
+                        <h3>Direct Channels</h3>
+                        <p class="info-sub">Reach the NutriGuard technical and regulatory team directly.</p>
+
+                        <div class="channel-list">
+                            <div class="channel-item">
+                                <div class="stat-icon green-bg">✉</div>
+                                <div>
+                                    <strong>Admin Support Email</strong>
+                                    <span>admin@nutriguard.in</span>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="stat-icon blue-bg">⚗</div>
+                                <div>
+                                    <strong>Quality Assurance Desk</strong>
+                                    <span>qa-compliance@nutriguard.in</span>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="stat-icon purple-bg">◷</div>
+                                <div>
+                                    <strong>Support Hours</strong>
+                                    <span>Mon – Sat, 9:00 AM – 6:00 PM IST</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBMITTED TICKETS LOG -->
+                    <div class="info-card">
+                        <div class="ticket-header">
+                            <h3>Your Recent Inquiries</h3>
+                            <span class="ticket-badge" id="ticketCountBadge">0</span>
+                        </div>
+                        <p class="info-sub">Track messages you have sent to the administrator.</p>
+
+                        <div class="ticket-list" id="ticketList">
+                            <div class="ticket-empty">
+                                No inquiries submitted yet.
+                            </div>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <footer class="dashboard-footer">
+                <span>© 2026 NutriGuard</span>
+                <span>Ingredient Analysis & Regulatory Safety Grading</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+<script src="contact-admin.js"></script>
+</body>
+</html>

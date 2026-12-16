@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriGuard | Batch Prediction</title>
+  <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="batch-prediction.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard-layout">
+  <aside class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-logo">N</span>
+            <span class="brand-name">Nutri<span>Guard</span></span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="single-prediction.html" class="nav-link">
+                <span class="nav-icon">⚗</span>
+                <span>Single Prediction</span>
+            </a>
+
+            <a href="batch-prediction.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon">▦</span>
+                <span>Batch Prediction</span>
+            </a>
+
+            <a href="prediction-history.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Prediction History</span>
+            </a>
+
+            <a href="prediction-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Prediction Analytics</span>
+            </a>
+
+            <a href="download-reports.html" class="nav-link">
+                <span class="nav-icon">⇩</span>
+                <span>Download Reports</span>
+            </a>
+
+            <a href="contact-admin.html" class="nav-link">
+                <span class="nav-icon">✉</span>
+                <span>Contact Admin</span>
+            </a>
+
+            <a href="food-safety-guidelines.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Food Safety Guidelines</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">✦</div>
+            <div>
+                <strong>NutriGuard Platform</strong>
+                <p>Ingredient Intelligence</p>
+            </div>
+        </div>
+
+    </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+
+            <div class="topbar-heading">
+                <h2>Batch Prediction</h2>
+                <p>Analyze multiple ingredient records in one upload</p>
+            </div>
+
+            <div class="profile-wrapper">
+
+                <button class="profile-button" id="profileButton"
+                        aria-label="Open profile menu"
+                        aria-expanded="false">
+
+                    <span class="profile-avatar" id="profileAvatar">U</span>
+
+                    <span class="profile-details">
+                        <strong id="headerUserName">User</strong>
+                        <small>Account</small>
+                    </span>
+
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-user">
+                        <strong id="dropdownUserName">User</strong>
+                        <small id="dropdownUserEmail">Loading...</small>
+                    </div>
+
+                    <a href="profile.html" class="dropdown-item">
+                        <span>♙</span> My Profile
+                    </a>
+
+                    <a href="profile.html#settings" class="dropdown-item">
+                        <span>⚙</span> Account Settings
+                    </a>
+
+                    <button class="dropdown-item logout-button"
+                            id="logoutButton">
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </div>
+
+        </header>
+
+    <main class="main-content">
+      <section class="page-intro">
+        <div>
+          <div class="eyebrow"><span class="status-dot"></span> BULK INGREDIENT ANALYSIS</div>
+          <h1>Batch <span>Prediction</span></h1>
+          <p>Upload a CSV file containing multiple ingredient descriptions. Review the records and submit them to the NutriGuard batch prediction service.</p>
+        </div>
+        <div class="intro-mark" aria-hidden="true">▦</div>
+      </section>
+
+      <section class="steps-strip" aria-label="Batch prediction steps">
+        <div class="step active"><span>01</span><div><strong>Upload file</strong><small>Choose a CSV dataset</small></div></div>
+        <div class="step-line"></div>
+        <div class="step"><span>02</span><div><strong>Review data</strong><small>Check detected records</small></div></div>
+        <div class="step-line"></div>
+        <div class="step"><span>03</span><div><strong>Get predictions</strong><small>View model results</small></div></div>
+      </section>
+
+      <section class="panel upload-panel">
+        <div class="panel-heading">
+          <div><h2>Upload your dataset</h2><p>Select a CSV file with an ingredient description column.</p></div>
+          <span class="step-label">STEP 01</span>
+        </div>
+
+        <label class="drop-zone" id="dropZone" for="csvFile">
+          <input type="file" id="csvFile" accept=".csv,text/csv">
+          <span class="upload-icon">↑</span>
+          <strong>Drag and drop your CSV file here</strong>
+          <span class="drop-subtext">or <span class="browse-text">browse files</span> from your device</span>
+          <span class="file-requirements">CSV format only · Maximum file size: 10 MB</span>
+        </label>
+
+        <div class="selected-file" id="selectedFile" hidden>
+          <div class="file-icon">CSV</div>
+          <div class="file-info"><strong id="fileName">dataset.csv</strong><small id="fileMeta">0 records detected</small></div>
+          <button type="button" class="remove-file" id="removeFile" aria-label="Remove selected file">×</button>
+        </div>
+
+        <div class="upload-bottom">
+          <div class="format-help"><span>ⓘ</span><p>Required column: <strong>ingredients</strong>. Optional column: <strong>product_name</strong>.</p></div>
+          <button type="button" class="text-button" id="downloadTemplate">↓ Download CSV template</button>
+        </div>
+        <p class="message" id="uploadMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel preview-panel" id="previewPanel" hidden>
+        <div class="panel-heading preview-heading">
+          <div><h2>Dataset preview</h2><p>Check the first records before submitting the batch.</p></div>
+          <span class="record-count" id="recordCount">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Product name</th><th>Ingredient description</th></tr></thead>
+            <tbody id="previewBody"></tbody>
+          </table>
+        </div>
+        <p class="preview-note" id="previewNote"></p>
+        <div class="preview-actions">
+          <button type="button" class="button button-secondary" id="changeFile">Change file</button>
+          <button type="button" class="button button-primary" id="runBatch" disabled>Run Batch Prediction <span>→</span></button>
+        </div>
+        <p class="message" id="predictionMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel results-panel" id="resultsPanel" hidden aria-live="polite">
+        <div class="panel-heading"><div><h2>Batch prediction results</h2><p>Results returned by the prediction service.</p></div><span class="result-status">COMPLETED</span></div>
+        <div class="summary-grid">
+          <div class="summary-card"><span>Records processed</span><strong id="processedCount">—</strong></div>
+          <div class="summary-card"><span>Successful results</span><strong id="successCount">—</strong></div>
+          <div class="summary-card"><span>Unprocessed / errors</span><strong id="errorCount">—</strong></div>
+        </div>
+        <div class="table-wrap result-table-wrap">
+          <table><thead><tr><th>#</th><th>Product</th><th>Predicted quality</th><th>Status</th></tr></thead><tbody id="resultsBody"></tbody></table>
+        </div>
+        <div class="results-actions"><button type="button" class="button button-secondary" id="newBatch">Start another batch</button><button type="button" class="button button-primary" id="downloadResults">Download results CSV ↓</button></div>
+        <p class="disclaimer">Predictions are model-generated classifications and are not, by themselves, proof of regulatory compliance or a substitute for qualified food-safety review.</p>
+      </section>
+
+      <section class="guidance-grid">
+        <article class="guidance-card"><span class="guidance-icon">✓</span><div><h3>Prepare your CSV</h3><p>Use a header row and include an <strong>ingredients</strong> column. Each subsequent row should contain one product's ingredient text.</p></div></article>
+        <article class="guidance-card"><span class="guidance-icon">⌁</span><div><h3>Keep ingredient text complete</h3><p>Retain additive names, numbers and punctuation as they appear on the product label for consistent input.</p></div></article>
+      </section>
+
+      <footer class="dashboard-footer"><span>© 2026 NutriGuard</span><span>Ingredient Analysis &amp; Regulatory Safety Grading</span></footer>
+    </main>
+  </div>
+</div>
+<script src="dashboard.js"></script>
+<script src="batch-prediction.js"></script>
+</body>
+</html>

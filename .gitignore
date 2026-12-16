@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Private databases
+data/users.lmdb
+data/users.lmdb-*
+*.sqlite
+*.sqlite3
+
+# System files
+.DS_Store
+Thumbs.db

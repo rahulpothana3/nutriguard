@@ -1,0 +1,334 @@
+/* PROFILE GRID LAYOUT */
+
+.profile-layout-grid {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 32px;
+}
+
+/* LEFT SUMMARY CARD */
+
+.profile-summary-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.summary-banner {
+    height: 92px;
+    background: linear-gradient(120deg, #1b6340 0%, #2b8a5b 100%);
+}
+
+.summary-body {
+    padding: 0 22px 24px;
+    text-align: center;
+    margin-top: -42px;
+}
+
+.large-avatar {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    border: 4px solid var(--white);
+    box-shadow: 0 8px 20px rgba(24, 61, 44, 0.14);
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.summary-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+}
+
+.summary-email {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.role-badge {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid #cde4d3;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.summary-meta-list {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    text-align: left;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.meta-row span {
+    color: var(--muted);
+}
+
+.meta-row strong {
+    color: var(--green-dark);
+    font-weight: 600;
+    text-align: right;
+}
+
+.status-active {
+    color: var(--green) !important;
+}
+
+/* RIGHT STACK & CARDS */
+
+.profile-forms-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.profile-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.profile-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-card-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin: 12px 0 5px;
+}
+
+.profile-card-header p {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.edit-toggle-btn {
+    background: var(--white);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.edit-toggle-btn.active {
+    background: #fdeeee;
+    color: #b53030;
+    border-color: #f3c6c6;
+}
+
+/* FORM FIELDS */
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-row.three-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid #cfe0d3;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+    background: var(--background);
+    border-color: var(--border);
+    color: #4f6357;
+    cursor: not-allowed;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(35, 122, 80, 0.11);
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* PREFERENCES CHECKBOXES */
+
+.preferences-box {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+/* FEEDBACK & ACTIONS */
+
+.form-feedback {
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.form-feedback.success {
+    background: var(--green-light);
+    color: var(--green-dark);
+    border: 1px solid #c3e2cb;
+}
+
+.form-feedback.error {
+    background: #fdeeee;
+    color: #a93232;
+    border: 1px solid #f5c6c6;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.form-actions[hidden] {
+    display: none;
+}
+
+.form-actions .secondary-button {
+    background: var(--white);
+    cursor: pointer;
+    padding: 12px 18px;
+    font-size: 11px;
+}
+
+.submit-btn {
+    border: none;
+    cursor: pointer;
+}
+
+.submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .profile-layout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row.three-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-card-header {
+        flex-direction: column;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .form-actions .primary-button,
+    .form-actions .secondary-button {
+        justify-content: center;
+        text-align: center;
+    }
+}

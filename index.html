@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NutriGuard - Textual Ingredient Extraction and Regulatory Safety Grading for Food Processing Supply Chains.">
+
+    <title>NutriGuard | Ingredient Quality Intelligence</title>
+
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#home" class="logo">
+                <span class="logo-mark">N</span>
+                <span>Nutri<span>Guard</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#models">ML Models</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#evaluation">Evaluation</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="authentication/login.html" class="login-link">Login</a>
+                <a href="authentication/register.html" class="nav-button">
+                    Get Started <span>→</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+    <main>
+
+    <section class="hero" id="home">
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    MACHINE LEARNING BASED FOOD QUALITY ANALYSIS
+                </div>
+
+                <h1>
+                    Intelligent Ingredient
+                    <span>Analysis &</span>
+                    Regulatory Safety Grading
+                </h1>
+
+                <p>
+                    A machine learning based framework that analyzes
+                    textual food ingredient information, predicts
+                    ingredient quality and supports regulatory safety
+                    grading across food processing supply chains.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="authentication/login.html" class="primary-button">
+                        Explore Platform <span>→</span>
+                    </a>
+
+                    <a href="#workflow" class="outline-button">
+                        View Workflow
+                    </a>
+                </div>
+
+                <div class="hero-points">
+                    <span>✓ Textual Ingredient Processing</span>
+                    <span>✓ Machine Learning Classification</span>
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+            <div class="hero-visual">
+
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+
+                <div class="analysis-card">
+
+                    <div class="card-top">
+                        <div>
+                            <small>NUTRIGUARD SYSTEM</small>
+                            <h3>Ingredient Intelligence</h3>
+                        </div>
+                        <span class="status">ML PLATFORM</span>
+                    </div>
+
+                    <div class="food-visual">
+                        <div class="food-circle">
+                            <span>🌾</span>
+                        </div>
+                        <div class="food-caption">
+                            TEXTUAL INGREDIENT DATA
+                        </div>
+                    </div>
+
+                    <div class="processing-list">
+                        <div class="process-item">
+                            <span class="process-icon">01</span>
+                            <span>Text Preprocessing</span>
+                            <b>→</b>
+                        </div>
+
+                        <div class="process-item">
+                            <span class="process-icon">02</span>
+                            <span>SpanBERT Features</span>
+                            <b>→</b>
+                        </div>
+
+                        <div class="process-item">
+                            <span class="process-icon">03</span>
+                            <span>Quality Classification</span>
+                            <b>→</b>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Contextual Rule Learning Classifier</span>
+                        <span>LMDB Storage</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-note note-one">
+                    <span>✦</span> Contextual Feature Extraction
+                </div>
+
+                <div class="floating-note note-two">
+                    <span>✓</span> Quality Prediction
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+            TEXT EXTRACTION <span>•</span> CLASSIFICATION
+            <span>•</span> SAFETY GRADING
+        </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">ABOUT THE PROJECT</span>
+                <h2>
+                    Understanding Ingredient Data
+                    <span>Through Intelligence</span>
+                </h2>
+                <p>
+                    The project proposes a systematic framework for
+                    analyzing textual ingredient descriptions and
+                    predicting their Quality classification using
+                    machine learning and contextual language features.
+                </p>
+            </div>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+                    <div class="icon-box">⌕</div>
+                    <h3>Textual Ingredient Analysis</h3>
+                    <p>
+                        Process ingredient descriptions and prepare
+                        textual information for machine learning.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="icon-box">◈</div>
+                    <h3>Quality Classification</h3>
+                    <p>
+                        Predict the target column Quality using
+                        existing and proposed classification models.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="icon-box">▦</div>
+                    <h3>Regulatory Safety Grading</h3>
+                    <p>
+                        Organize classification results into
+                        regulatory safety grading matrices.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ML MODELS -->
+    <section class="section models-section" id="models">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">MACHINE LEARNING</span>
+                <h2>
+                    Existing Models & The
+                    <span>Proposed Approach</span>
+                </h2>
+                <p>
+                    The proposed framework compares three existing
+                    classifiers with the Contextual Rule Learning Classifier model.
+                </p>
+            </div>
+
+            <div class="model-grid">
+
+                <article class="model-card">
+                    <span class="model-number">01</span>
+                    <div class="model-icon">DT</div>
+                    <h3>Decision Tree</h3>
+                    <p>
+                        Performs hierarchical rule-based
+                        classification using processed ingredient features.
+                    </p>
+                    <span class="model-type">Existing Model</span>
+                </article>
+
+                <article class="model-card">
+                    <span class="model-number">02</span>
+                    <div class="model-icon">KNN</div>
+                    <h3>K-Nearest Neighbors</h3>
+                    <p>
+                        Classifies ingredient records using similarity
+                        with neighboring training samples.
+                    </p>
+                    <span class="model-type">Existing Model</span>
+                </article>
+
+                <article class="model-card">
+                    <span class="model-number">03</span>
+                    <div class="model-icon">GNB</div>
+                    <h3>Gaussian Naive Bayes</h3>
+                    <p>
+                        Uses probabilistic learning to classify
+                        ingredient quality.
+                    </p>
+                    <span class="model-type">Existing Model</span>
+                </article>
+
+                <article class="model-card proposed-card">
+                    <span class="model-number">04</span>
+                    <div class="model-icon proposed-icon">GQ</div>
+                    <h3>Contextual Rule Learning Classifier</h3>
+                    <p>
+                        Combines SpanBERT contextual feature extraction
+                        with a Contextual Rule Learning Classifier (Contextual Rule Learning).
+                    </p>
+                    <span class="model-type proposed-type">
+                        Proposed Model
+                    </span>
+                </article>
+
+            </div>
+
+            <div class="proposed-explanation">
+                <div>
+                    <span class="section-label">PROPOSED MODEL ARCHITECTURE</span>
+                    <h3>SpanBERT + Contextual Rule Learning</h3>
+                    <p>
+                        SpanBERT generates contextual feature
+                        representations from ingredient descriptions.
+                        Contextual Rule Learning uses these features to construct an
+                        interpretable sequence of decision rules for
+                        Quality classification.
+                    </p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="architecture-box">Ingredient Text</div>
+                    <span>→</span>
+                    <div class="architecture-box">SpanBERT</div>
+                    <span>→</span>
+                    <div class="architecture-box">Contextual Rule Learning</div>
+                    <span>→</span>
+                    <div class="architecture-box result-box">Quality</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- WORKFLOW -->
+    <section class="section workflow-section" id="workflow">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">SYSTEM METHODOLOGY</span>
+                <h2>
+                    How the <span>System Works</span>
+                </h2>
+                <p>
+                    The project follows a structured pipeline from
+                    food ingredient data collection to prediction
+                    and result storage.
+                </p>
+            </div>
+
+            <div class="workflow-list">
+
+                <article class="workflow-item">
+                    <div class="workflow-number">01</div>
+                    <div>
+                        <h3>Food Processing Dataset</h3>
+                        <p>
+                            Collect ingredient descriptions and their
+                            corresponding target column Quality from
+                            the food processing dataset.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="workflow-item">
+                    <div class="workflow-number">02</div>
+                    <div>
+                        <h3>Data Preprocessing</h3>
+                        <p>
+                            Handle missing values, remove duplicates,
+                            normalize text, tokenize, remove stop words,
+                            lemmatize and encode categorical data.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="workflow-item">
+                    <div class="workflow-number">03</div>
+                    <div>
+                        <h3>Feature Extraction</h3>
+                        <p>
+                            Generate contextual ingredient feature
+                            representations using SpanBERT for the
+                            proposed classification approach.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="workflow-item">
+                    <div class="workflow-number">04</div>
+                    <div>
+                        <h3>Model Classification</h3>
+                        <p>
+                            Train and evaluate DT, KNN, GNB and the
+                            proposed Contextual Rule Learning Classifier.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="workflow-item">
+                    <div class="workflow-number">05</div>
+                    <div>
+                        <h3>Quality Prediction & Grading</h3>
+                        <p>
+                            Predict the Quality class for new ingredient
+                            information and present the associated
+                            grading result.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="workflow-item">
+                    <div class="workflow-number">06</div>
+                    <div>
+                        <h3>Result Storage & Model Retraining</h3>
+                        <p>
+                            Store prediction records and trained models
+                            in LMDB. Retrain models when updated datasets
+                            become available.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- EVALUATION -->
+    <section class="section evaluation-section" id="evaluation">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">MODEL EVALUATION</span>
+                <h2>
+                    Measuring Classification
+                    <span>Performance</span>
+                </h2>
+                <p>
+                    Compare the performance of existing classifiers
+                    and the proposed Contextual Rule Learning Classifier using
+                    standard classification evaluation methods.
+                </p>
+            </div>
+
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <div class="metric-icon">%</div>
+                    <h3>Accuracy</h3>
+                    <p>Overall classification correctness.</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">P</div>
+                    <h3>Precision</h3>
+                    <p>Correctness of positive predictions.</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">R</div>
+                    <h3>Recall</h3>
+                    <p>Ability to identify actual class instances.</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">F1</div>
+                    <h3>F1-Score</h3>
+                    <p>Combined precision and recall measure.</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">▦</div>
+                    <h3>Confusion Matrix</h3>
+                    <p>Comparison of actual and predicted classes.</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">⌁</div>
+                    <h3>ROC Analysis</h3>
+                    <p>Evaluation of classification discrimination.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DATABASE -->
+    <section class="database-section">
+        <div class="container database-content">
+
+            <div>
+                <span class="section-label">DATA MANAGEMENT</span>
+                <h2>
+                    Efficient Storage with
+                    <span>LMDB</span>
+                </h2>
+                <p>
+                    Lightning Memory-Mapped Database (LMDB) manages
+                    the project's important application records,
+                    supporting efficient storage and retrieval.
+                </p>
+            </div>
+
+            <div class="storage-items">
+                <div>Processed Ingredient Records</div>
+                <div>User Information</div>
+                <div>Prediction History</div>
+                <div>Trained Model Files</div>
+                <div>Safety Grading Results</div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+
+            <span class="section-label">EXPLORE NUTRIGUARD</span>
+
+            <h2>
+                Explore Intelligent Ingredient
+                <span>Quality Analysis</span>
+            </h2>
+
+            <p>
+                Access the platform to analyze ingredient descriptions,
+                explore quality predictions and review analysis results.
+            </p>
+
+            <a href="authentication/login.html" class="primary-button">
+                Login to the Platform →
+            </a>
+
+        </div>
+    </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <a href="#home" class="logo footer-logo">
+                        <span class="logo-mark">N</span>
+                        <span>Nutri<span>Guard</span></span>
+                    </a>
+
+                    <p>
+                        Textual Ingredient Extraction and Regulatory
+                        Safety Grading Matrices for Food Processing
+                        Supply Chains.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Explore</h4>
+                    <a href="#about">About</a>
+                    <a href="#models">ML Models</a>
+                    <a href="#workflow">Workflow</a>
+                    <a href="#evaluation">Evaluation</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <a href="authentication/login.html">Login</a>
+                    <a href="authentication/register.html">Register</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> NutriGuard</span>
+                <span>Food Ingredient Quality Analysis Project</span>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="js/landing.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuard | My Profile</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-logo">N</span>
+            <span class="brand-name">Nutri<span>Guard</span></span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="single-prediction.html" class="nav-link">
+                <span class="nav-icon">⚗</span>
+                <span>Single Prediction</span>
+            </a>
+
+            <a href="batch-prediction.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Batch Prediction</span>
+            </a>
+
+            <a href="prediction-history.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Prediction History</span>
+            </a>
+
+            <a href="prediction-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Prediction Analytics</span>
+            </a>
+
+            <a href="download-reports.html" class="nav-link">
+                <span class="nav-icon">⇩</span>
+                <span>Download Reports</span>
+            </a>
+
+            <a href="contact-admin.html" class="nav-link">
+                <span class="nav-icon">✉</span>
+                <span>Contact Admin</span>
+            </a>
+
+            <a href="food-safety-guidelines.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Food Safety Guidelines</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">✦</div>
+            <div>
+                <strong>NutriGuard Platform</strong>
+                <p>Ingredient Intelligence</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <h2>My Profile</h2>
+                <p>Manage your personal details, organization info, and account security</p>
+            </div>
+
+            <div class="profile-wrapper">
+
+                <button class="profile-button" id="profileButton"
+                        aria-label="Open profile menu"
+                        aria-expanded="false">
+
+                    <span class="profile-avatar" id="profileAvatar">U</span>
+
+                    <span class="profile-details">
+                        <strong id="headerUserName">User</strong>
+                        <small>Account</small>
+                    </span>
+
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-user">
+                        <strong id="dropdownUserName">User</strong>
+                        <small id="dropdownUserEmail">Loading...</small>
+                    </div>
+
+                    <a href="profile.html" class="dropdown-item">
+                        <span>♙</span> My Profile
+                    </a>
+
+                    <a href="profile.html#settings" class="dropdown-item">
+                        <span>⚙</span> Account Settings
+                    </a>
+
+                    <button class="dropdown-item logout-button"
+                            id="logoutButton">
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <div class="profile-layout-grid">
+
+                <!-- LEFT COLUMN: IDENTITY SUMMARY CARD -->
+                <aside class="profile-summary-card">
+                    <div class="summary-banner"></div>
+
+                    <div class="summary-body">
+                        <div class="large-avatar" id="largeProfileAvatar">U</div>
+
+                        <h3 id="cardDisplayName">User</h3>
+                        <p class="summary-email" id="cardDisplayEmail">user@example.com</p>
+
+                        <span class="role-badge" id="cardDisplayRole">QA Analyst</span>
+
+                        <div class="summary-meta-list">
+                            <div class="meta-row">
+                                <span>Organization</span>
+                                <strong id="metaOrg">—</strong>
+                            </div>
+                            <div class="meta-row">
+                                <span>Department</span>
+                                <strong id="metaDept">—</strong>
+                            </div>
+                            <div class="meta-row">
+                                <span>Storage Engine</span>
+                                <strong>LMDB Active</strong>
+                            </div>
+                            <div class="meta-row">
+                                <span>Account Status</span>
+                                <strong class="status-active">Verified</strong>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- RIGHT COLUMN: EDITABLE FORMS -->
+                <div class="profile-forms-stack">
+
+                    <!-- CARD 1: PERSONAL & WORKSPACE DETAILS -->
+                    <section class="profile-card">
+                        <div class="profile-card-header">
+                            <div>
+                                <div class="welcome-tag">
+                                    <span class="status-dot"></span>
+                                    PERSONAL INFORMATION
+                                </div>
+                                <h3>Profile Details</h3>
+                                <p>Click "Edit Profile" to update your name, contact number, or organization details.</p>
+                            </div>
+
+                            <button type="button" class="secondary-button edit-toggle-btn" id="toggleEditBtn">
+                                ✎ Edit Profile
+                            </button>
+                        </div>
+
+                        <form id="profileDetailsForm" class="profile-form" novalidate>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullNameInput">Full Name</label>
+                                    <input type="text" id="fullNameInput" name="fullname"
+                                           placeholder="Enter your full name" disabled required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="emailInput">Email Address</label>
+                                    <input type="email" id="emailInput" name="email"
+                                           placeholder="you@example.com" disabled required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phoneInput">Phone Number</label>
+                                    <input type="tel" id="phoneInput" name="phone"
+                                           placeholder="+91 98765 43210" disabled>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="roleInput">Designation / Role</label>
+                                    <select id="roleInput" name="role" disabled>
+                                        <option value="QA Analyst">Quality Assurance Analyst</option>
+                                        <option value="Food Technologist">Food Technologist</option>
+                                        <option value="Regulatory Officer">Regulatory Compliance Officer</option>
+                                        <option value="Supply Chain Manager">Supply Chain Manager</option>
+                                        <option value="Researcher">Data Science / R&amp;D Researcher</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="orgInput">Organization / Facility</label>
+                                    <input type="text" id="orgInput" name="organization"
+                                           placeholder="e.g., NutriGuard Food Labs" disabled>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="deptInput">Department</label>
+                                    <input type="text" id="deptInput" name="department"
+                                           placeholder="e.g., Food Safety & Labeling" disabled>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bioInput">Workspace Notes / Specialization</label>
+                                <textarea id="bioInput" name="bio" rows="3"
+                                          placeholder="Briefly describe your regulatory focus or supply chain unit..." disabled></textarea>
+                            </div>
+
+                            <div class="form-feedback" id="profileFeedback" role="alert" hidden></div>
+
+                            <div class="form-actions" id="profileEditActions" hidden>
+                                <button type="button" class="secondary-button" id="cancelEditBtn">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="primary-button submit-btn" id="saveProfileBtn">
+                                    Save Changes
+                                    <span>✓</span>
+                                </button>
+                            </div>
+
+                        </form>
+                    </section>
+
+                    <!-- CARD 2: ACCOUNT SETTINGS & PASSWORD -->
+                    <section class="profile-card" id="settings">
+                        <div class="profile-card-header">
+                            <div>
+                                <div class="welcome-tag">
+                                    <span class="status-dot"></span>
+                                    SECURITY &amp; PREFERENCES
+                                </div>
+                                <h3>Account Settings</h3>
+                                <p>Update your login password and manage workspace notification preferences.</p>
+                            </div>
+                        </div>
+
+                        <form id="passwordForm" class="profile-form" novalidate>
+
+                            <div class="form-row three-col">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword"
+                                           placeholder="••••••••" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword"
+                                           placeholder="Min. 8 characters" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword"
+                                           placeholder="Re-enter password" required>
+                                </div>
+                            </div>
+
+                            <div class="preferences-box">
+                                <label class="checkbox-row">
+                                    <input type="checkbox" id="prefHighRiskAlert" checked>
+                                    <span>Highlight Grade C (High Risk) ingredients immediately during batch audits</span>
+                                </label>
+                                <label class="checkbox-row">
+                                    <input type="checkbox" id="prefAutoSaveLmdb" checked>
+                                    <span>Automatically store single &amp; batch prediction history in LMDB</span>
+                                </label>
+                            </div>
+
+                            <div class="form-feedback" id="securityFeedback" role="alert" hidden></div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="primary-button submit-btn" id="updateSecurityBtn">
+                                    Update Settings
+                                    <span>→</span>
+                                </button>
+                            </div>
+
+                        </form>
+                    </section>
+
+                </div>
+
+            </div>
+
+            <footer class="dashboard-footer">
+                <span>© 2026 NutriGuard</span>
+                <span>Ingredient Analysis &amp; Regulatory Safety Grading</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

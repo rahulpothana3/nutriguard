@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuard Admin | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- ADMIN SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-logo">N</span>
+            <span class="brand-name">Nutri<span>Guard</span></span>
+        </a>
+
+        <div class="sidebar-section-label">ADMIN PIPELINE</div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="dataset-overview.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Dataset Overview</span>
+            </a>
+            <a href="preprocessing.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Preprocessing</span>
+            </a>
+            <a href="feature-extraction.html" class="nav-link">
+                <span class="nav-icon">◈</span>
+                <span>Feature Extraction</span>
+            </a>
+            <a href="model-training.html" class="nav-link">
+                <span class="nav-icon">⚗</span>
+                <span>Model Training</span>
+            </a>
+            <a href="model-evaluation.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Model Evaluation</span>
+            </a>
+            <a href="messages.html" class="nav-link">
+                <span class="nav-icon">✉</span>
+                <span>Communications</span>
+            </a>
+            <a href="user-management.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>User Management</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">🛡</div>
+            <div>
+                <strong>Admin Control Panel</strong>
+                <p>SpanBERT + Contextual Rule Learning Pipeline</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <div class="heading-with-pill">
+                    <h2>Admin Dashboard</h2>
+                    <span class="admin-role-pill">ADMIN</span>
+                </div>
+                <p>Manage dataset pipeline, SpanBERT feature extraction, model training, evaluation, and users</p>
+            </div>
+
+            <div class="profile-wrapper">
+
+                <button class="profile-button" id="profileButton"
+                        aria-label="Open admin profile menu"
+                        aria-expanded="false">
+
+                    <span class="profile-avatar" id="profileAvatar">A</span>
+
+                    <span class="profile-details">
+                        <strong id="headerUserName">Administrator</strong>
+                        <small>System Admin</small>
+                    </span>
+
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-user">
+                        <strong id="dropdownUserName">Administrator</strong>
+                        <small id="dropdownUserEmail">admin@nutriguard.in</small>
+                    </div>
+
+                    <a href="user-management.html" class="dropdown-item">
+                        <span>♙</span> User Management
+                    </a>
+
+                    <a href="model-training.html" class="dropdown-item">
+                        <span>⚗</span> Model Retraining
+                    </a>
+
+                    <button class="dropdown-item logout-button" id="logoutButton">
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- ADMIN HERO BANNER -->
+            <section class="admin-banner">
+
+                <div class="admin-banner-content">
+                    <div class="welcome-tag">
+                        <span class="status-dot"></span>
+                        ML &amp; REGULATORY GOVERNANCE CONSOLE
+                    </div>
+
+                    <h1>
+                        Contextual Rule Learning Classifier<br>
+                        <span>Pipeline Control</span>
+                    </h1>
+
+                    <p>
+                        Manage food processing datasets, inspect before/after NLP preprocessing, generate
+                        SpanBERT contextual embeddings, train Contextual Rule Learning &amp; baseline models, and manage users.
+                    </p>
+
+                    <div class="banner-btn-group">
+                        <a href="dataset-overview.html" class="primary-button">
+                            Inspect Dataset
+                            <span>→</span>
+                        </a>
+                        <a href="model-training.html" class="secondary-button banner-sec-btn">
+                            Train / Retrain Models
+                        </a>
+                    </div>
+                </div>
+
+                <div class="admin-engine-card">
+                    <div class="engine-header">
+                        <span>ACTIVE PIPELINE STATUS</span>
+                        <span class="live-badge">LMDB READY</span>
+                    </div>
+                    <h3>SpanBERT + Contextual Rule Learning</h3>
+                    <p>Target Column: <strong>quality</strong></p>
+
+                    <div class="engine-metrics">
+                        <div class="engine-metric-row">
+                            <span>Best Accuracy (Contextual Rule Learning)</span>
+                            <strong>—</strong>
+                        </div>
+                        <div class="engine-metric-row">
+                            <span>Baselines Evaluated</span>
+                            <strong>DT • KNN • GNB</strong>
+                        </div>
+                        <div class="engine-metric-row">
+                            <span>Storage Engine</span>
+                            <strong>LMDB Active</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- PIPELINE QUICK ACCESS (ALL 6 MODULES) -->
+            <section>
+                <div class="section-heading">
+                    <div>
+                        <h2>Admin Pipeline Modules</h2>
+                        <p>Select any stage of the textual ingredient extraction and safety grading workflow.</p>
+                    </div>
+                </div>
+
+                <div class="admin-modules-grid">
+
+                    <a href="dataset-overview.html" class="action-card">
+                        <div class="action-icon green-bg">▤</div>
+                        <div class="action-text">
+                            <h3>Dataset Overview</h3>
+                            <p>Upload food processing CSV datasets, inspect class distributions, and verify the target <strong>quality</strong> column.</p>
+                        </div>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="preprocessing.html" class="action-card">
+                        <div class="action-icon blue-bg">⚙</div>
+                        <div class="action-text">
+                            <h3>Preprocessing</h3>
+                            <p>Compare raw vs. cleaned records after duplicate removal, normalization, tokenization, and lemmatization.</p>
+                        </div>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="feature-extraction.html" class="action-card">
+                        <div class="action-icon purple-bg">◈</div>
+                        <div class="action-text">
+                            <h3>Feature Extraction</h3>
+                            <p>Extract 256-D SpanBERT contextual embeddings capturing additive, preservative, and allergen spans.</p>
+                        </div>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="model-training.html" class="action-card">
+                        <div class="action-icon orange-bg">⚗</div>
+                        <div class="action-text">
+                            <h3>Model Training</h3>
+                            <p>Train and retrain Contextual Rule Learning Classifier alongside Decision Tree, KNN, and Gaussian Naive Bayes.</p>
+                        </div>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="model-evaluation.html" class="action-card">
+                        <div class="action-icon green-bg">▥</div>
+                        <div class="action-text">
+                            <h3>Model Evaluation</h3>
+                            <p>Compare Accuracy, Precision, Recall, F1-Score, Confusion Matrix, and ROC curves across all models.</p>
+                        </div>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="user-management.html" class="action-card">
+                        <div class="action-icon blue-bg">♙</div>
+                        <div class="action-text">
+                            <h3>User Management</h3>
+                            <p>View registered users in LMDB, manage access roles, and monitor workspace activity.</p>
+                        </div>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- SYSTEM KPI STATS -->
+            <section>
+                <div class="section-heading">
+                    <div>
+                        <h2>System Snapshot</h2>
+                        <p>Current dataset, model, and user metrics stored in LMDB.</p>
+                    </div>
+                </div>
+
+                <div class="admin-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green-bg">▤</div>
+                        <div>
+                            <p>Dataset Records</p>
+                            <h3>5,420</h3>
+                            <span>Cleaned &amp; encoded rows</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple-bg">◈</div>
+                        <div>
+                            <p>SpanBERT Vector Dim</p>
+                            <h3>256</h3>
+                            <span>Contextual token features</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange-bg">▥</div>
+                        <div>
+                            <p>Contextual Rule Learning Accuracy</p>
+                            <h3>—</h3>
+                            <span>+8.6% over Decision Tree</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue-bg">♙</div>
+                        <div>
+                            <p>Registered Users</p>
+                            <h3>24</h3>
+                            <span>Stored in users.lmdb</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>© 2026 NutriGuard Admin Console</span>
+                <span>Textual Ingredient Extraction &amp; Regulatory Safety Grading</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

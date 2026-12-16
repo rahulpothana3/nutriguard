@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutriGuard Admin | Communications</title><link rel="stylesheet" href="admin.css">
+<style>
+.content{padding:28px;max-width:1200px;margin:auto}.message-card{background:#fff;border:1px solid #e4e8ee;border-radius:12px;padding:18px;margin:14px 0}
+.message-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.muted{color:#667085;font-size:13px}
+select,button{padding:9px 12px;border:1px solid #d0d5dd;border-radius:7px;background:white}button{cursor:pointer}
+</style></head><body><div class="dashboard-layout"><aside class="sidebar"><a href="../index.html" class="brand"><span class="brand-logo">N</span><span class="brand-name">Nutri<span>Guard</span></span></a>
+<div class="sidebar-section-label">ADMIN PIPELINE</div><nav class="sidebar-nav">
+<a href="admin-dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+<a href="dataset-overview.html" class="nav-link"><span class="nav-icon">▤</span><span>Dataset Overview</span></a>
+<a href="user-management.html" class="nav-link"><span class="nav-icon">♙</span><span>User Management</span></a>
+<a href="messages.html" class="nav-link active"><span class="nav-icon">✉</span><span>Communications</span></a></nav></aside>
+<div class="main-area"><header class="topbar"><div class="topbar-heading"><h2>Communications</h2><p>Review and manage user messages</p></div>
+<button id="logoutButton">Logout</button></header><main class="content"><p id="status" class="muted">Loading messages…</p><section id="messages"></section></main></div></div>
+<script src="admin.js"></script><script src="messages.js"></script></body></html>
