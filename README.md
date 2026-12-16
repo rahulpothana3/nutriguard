@@ -1,40 +1,115 @@
-<<<<<<< HEAD
 # NutriGuard
 
-NutriGuard is a Flask web application for textual ingredient quality grading. The web interface and account/prediction history features are retained; the machine-learning backend follows the supplied desktop workflow.
+**An Intelligent Food Safety Analysis and Regulatory Grading System**
 
-## Model workflow
+NutriGuard is a Flask-based web application designed for textual ingredient quality grading and food safety analysis. It combines Machine Learning and Natural Language Processing (NLP) to analyze food ingredient descriptions, extract meaningful information, and evaluate food quality using structured grading methodologies.
 
-1. **Dataset** — upload a CSV containing a text description column and a `quality` target column.
-2. **Preprocessing** — lowercase text, regex tokenization, English stop-word filtering, and WordNet lemmatization. Original rows and target labels are retained.
-3. **Feature extraction** — SpanBERT contextual representations using CLS, mean-span, and max-span pooling, projected to 256 dimensions.
-4. **Class balancing** — SMOTE where class counts allow it; otherwise RandomOverSampler, with original data retained if balancing cannot be applied.
-5. **Training** — Decision Tree, K-Nearest Neighbors, Gaussian Naive Bayes, and the proposed Contextual Rule Learning Classifier. Each model uses a stratified 70/30 split with random_state=42, matching the desktop implementation.
-6. **Evaluation** — accuracy, macro precision, macro recall, macro F1, confusion matrices, and ROC curves when probabilities are available.
-7. **Prediction** — single and batch predictions use the trained proposed classifier and the same SpanBERT feature pipeline.
+## Key Features
 
-## Run on Windows
+- **Ingredient Analysis:** Analyze textual food ingredient descriptions.
+- **Machine Learning:** Apply multiple classification algorithms for quality prediction.
+- **NLP Processing:** Text preprocessing, tokenization, stop-word removal, and lemmatization.
+- **Contextual Feature Extraction:** SpanBERT-based contextual representations.
+- **Food Quality Grading:** Classify food quality using a proposed Contextual Rule Learning Classifier.
+- **User Authentication:** Separate user and administrator functionality.
+- **Prediction History:** Maintain user prediction records.
+- **Model Evaluation:** Accuracy, precision, recall, F1-score, confusion matrices, and ROC curves where supported.
 
-```powershell
-cd NutriGuard_Integrated
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python backend\create_admin.py
-python backend\app.py
+## Machine Learning Workflow
+
+1. **Dataset:** Upload a CSV containing a text description column and a `quality` target column.
+2. **Preprocessing:** Lowercase conversion, regex tokenization, English stop-word filtering, and WordNet lemmatization.
+3. **Feature Extraction:** SpanBERT contextual representations using CLS, mean-span, and max-span pooling, projected to 256 dimensions.
+4. **Class Balancing:** SMOTE or RandomOverSampler, depending on class availability.
+5. **Model Training:** Decision Tree, K-Nearest Neighbors, Gaussian Naive Bayes, and Contextual Rule Learning Classifier.
+6. **Evaluation:** Accuracy, macro precision, macro recall, macro F1, confusion matrices, and ROC curves when probabilities are available.
+7. **Prediction:** Single and batch predictions using the proposed classifier and the same feature extraction pipeline.
+
+## Technologies Used
+
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+- Machine Learning
+- Natural Language Processing (NLP)
+- SpanBERT
+- SQLite / LMDB (as configured in the application)
+
+## Project Structure
+
+```text
+NutriGuard/
+├── admin/
+├── authentication/
+├── backend/
+│   ├── app.py
+│   ├── create_admin.py
+│   └── ml_pipeline.py
+├── css/
+├── data/
+├── js/
+├── ml_original/
+├── user/
+├── index.html
+├── requirements.txt
+└── README.md
 ```
 
-Open `http://127.0.0.1:5000`.
+## Installation and Setup
 
-## Notes
+### 1. Clone the repository
 
-- Install the dependencies in `requirements.txt`. SpanBERT uses the local Hugging Face cache if available; otherwise the first run needs internet access to obtain `bert-base-uncased`.
-- Set `SPANBERT_MODEL_PATH` if the pretrained model is stored in a non-default local directory.
-- Set `NUTRIGUARD_SECRET_KEY` before deployment so Flask sessions remain stable and secure.
-- The initial project includes the trained classifier artifacts and their matching projection/feature files. Uploading a new dataset invalidates dataset-specific embeddings and classifiers; run preprocessing, feature extraction, and training again.
-- The backend expects the target column to be named `quality`.
-=======
-# nutriguard
-NutriGuard is an intelligent food safety analysis system that uses Machine Learning and NLP to extract ingredients, analyze food compositions, and evaluate regulatory safety levels using structured grading matrices for safer and more transparent food processing supply chains.
->>>>>>> d66bc5006c1a76effa8733e1de3b830c3d470f21
+```bash
+git clone https://github.com/rahulpothana3/nutriguard.git
+cd nutriguard
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the environment (Windows)
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Start the application
+
+```bash
+python backend/create_admin.py
+python backend/app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## Security Notes
+
+- Never upload API keys, passwords, or secret environment files.
+- Do not commit private user databases or personal information.
+- Configure a secure Flask secret key before deployment.
+- Keep sensitive datasets and private model resources out of public repositories.
+
+## Author
+
+**Pothana Rahul**
+
+GitHub: [@rahulpothana3](https://github.com/rahulpothana3)
+
+---
+
+*NutriGuard – Supporting safer and more transparent food processing supply chains.*
